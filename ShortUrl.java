@@ -2,13 +2,13 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class ShortUrl {
-    private String shortCode;
-    private String originalUrl;
-    private String userId;
-    private int clickLimit;
+    private final String shortCode;
+    private final String originalUrl;
+    private final String userId;
+    private final int clickLimit;
     private int clickCount;
-    private LocalDateTime createdDate;
-    private LocalDateTime expiryDate;
+    private final LocalDateTime createdDate;
+    private final LocalDateTime expiryDate;
     private boolean isActive;
 
     public ShortUrl(String shortCode, String originalUrl, String userId, int clickLimit, LocalDateTime expiryDate) {
@@ -36,10 +36,6 @@ public class ShortUrl {
 
     public int getClickLimit() {
         return clickLimit;
-    }
-
-    public int getClickCount() {
-        return clickCount;
     }
 
     public void incrementClickCount() {

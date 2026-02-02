@@ -302,4 +302,5 @@ public class URL_main {
             System.out.println("⚠ Предупреждение: не удалось сохранить UUID в файл.");
         }
     }
+
 }

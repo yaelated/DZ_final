@@ -210,7 +210,6 @@ public class URL_service {
      * Очищает истекшие ссылки из хранилища
      */
     private void cleanupExpiredLinks() {
-        LocalDateTime now = LocalDateTime.now();
         List<String> toRemove = new ArrayList<>();
         
         for (Map.Entry<String, ShortUrl> entry : shortUrlStorage.entrySet()) {
@@ -229,28 +228,4 @@ public class URL_service {
             System.out.println("[Система] Удалено истекших ссылок: " + toRemove.size());
         }
     }
-
-    /**
-     * Получает общую статистику
-     */
-    public Map<String, Object> getStatistics() {
-        Map<String, Object> stats = new HashMap<>();
-        stats.put("total_links", shortUrlStorage.size());
-        stats.put("active_links", shortUrlStorage.values().stream().filter(ShortUrl::isActive).count());
-        return stats;
     }
-
-    /**
-     * Завершает работу сервиса
-     */
-    public void shutdown() {
-        cleanupScheduler.shutdown();
-        try {
-            if (!cleanupScheduler.awaitTermination(5, TimeUnit.SECONDS)) {
-                cleanupScheduler.shutdownNow();
-            }
-        } catch (InterruptedException e) {
-            cleanupScheduler.shutdownNow();
-        }
-    }
-}
